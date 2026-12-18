@@ -2,299 +2,292 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="color-scheme" content="light dark">
 <title>Мой ПК</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#16181a">
+<meta name="mobile-web-app-capable" content="yes">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-  :root {
-    color-scheme: light dark;
-    --bg: #eef0f3;
-    --surface: #ffffff;
-    --line: #dde1e7;
-    --press: #e6e9ee;
-    --text: #1d222a;
-    --muted: #6b7482;
-    --accent: #3f7d62;
-    --accent-ink: #ffffff;
-    --danger: #b4475a;
+:root {
+  --bg: #16181a; --surface: #1e2124; --surface-2: #25292d; --line: #2f3439;
+  --text: #e6e8ea; --muted: #8b949c; --accent: #7fb89a; --accent-ink: #10201a;
+  --danger: #d08487; --danger-bg: #3a2527;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --bg: #f3f4f2; --surface: #ffffff; --surface-2: #eceeeb; --line: #dcdfdc;
+    --text: #1a1d1f; --muted: #636b70; --accent: #2f7a58; --accent-ink: #ffffff;
+    --danger: #a8444a; --danger-bg: #f6e3e4;
+    color-scheme: light;
   }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #1c2027;
-      --surface: #252a33;
-      --line: #343a46;
-      --press: #2e343f;
-      --text: #e7e9ee;
-      --muted: #8e97a6;
-      --accent: #7fb69a;
-      --accent-ink: #14201a;
-      --danger: #e08495;
-    }
-  }
+}
+:root[data-theme="light"] {
+  --bg: #f3f4f2; --surface: #ffffff; --surface-2: #eceeeb; --line: #dcdfdc;
+  --text: #1a1d1f; --muted: #636b70; --accent: #2f7a58; --accent-ink: #ffffff;
+  --danger: #a8444a; --danger-bg: #f6e3e4;
+  color-scheme: light;
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; }
+body {
+  background: var(--bg); color: var(--text);
+  font-family: "Onest", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 16px; line-height: 1.4;
+  padding: calc(env(safe-area-inset-top, 0px) + 16px) 16px calc(env(safe-area-inset-bottom, 0px) + 32px);
+  min-height: 100vh;
+}
+main { max-width: 480px; margin: 0 auto; }
+header { display: flex; align-items: center; justify-content: space-between; margin: 4px 0 20px; }
+h1 { font-size: 22px; font-weight: 600; margin: 0; letter-spacing: -0.01em; }
+.sub { color: var(--muted); font-size: 13px; margin-top: 2px; }
+button { font: inherit; color: inherit; cursor: pointer; border: 0; background: none; }
+button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.icon-btn { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; color: var(--muted); }
+.icon-btn:active { background: var(--surface); }
 
-  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-  html { background: var(--bg); }
-  body {
-    margin: 0 auto; max-width: 480px; min-height: 100vh;
-    background: var(--bg); color: var(--text);
-    font-family: "Onest", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-    font-size: 16px; line-height: 1.35;
-    padding: calc(20px + env(safe-area-inset-top, 0px)) 18px calc(96px + env(safe-area-inset-bottom, 0px));
-  }
-  button { font: inherit; color: inherit; cursor: pointer; }
-  svg { width: 22px; height: 22px; flex: none; fill: none; stroke: currentColor;
-        stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
-  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.wake {
+  width: 100%; display: flex; align-items: center; gap: 14px; text-align: left;
+  background: var(--accent); color: var(--accent-ink);
+  border-radius: 16px; padding: 18px 18px; margin-bottom: 24px;
+  transition: transform .12s ease, filter .12s ease;
+}
+.wake svg { width: 26px; height: 26px; stroke-width: 1.8; }
+.wake b { display: block; font-weight: 600; font-size: 17px; }
+.wake span { display: block; font-size: 13px; opacity: .78; }
+.wake:active { transform: scale(.985); filter: brightness(.95); }
 
-  header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 22px; }
-  h1 { margin: 0; font-size: 26px; font-weight: 600; letter-spacing: -.01em; }
-  .icon-btn { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 12px;
-              border: 0; background: transparent; color: var(--muted); }
-  .icon-btn:active { background: var(--press); }
+section { margin-bottom: 22px; }
+h2 { font-size: 13px; font-weight: 500; color: var(--muted); margin: 0 0 8px 4px; }
+.grid { display: grid; gap: 8px; }
+.cols-4 { grid-template-columns: repeat(4, 1fr); }
+.cols-3 { grid-template-columns: repeat(3, 1fr); }
+.tile {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+  padding: 14px 4px 12px; display: flex; flex-direction: column; align-items: center; gap: 8px;
+  font-size: 12.5px; color: var(--text); transition: background .12s ease, border-color .12s ease;
+}
+.tile svg { color: var(--muted); }
+.tile:active { background: var(--surface-2); }
+.list { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.row { width: 100%; display: flex; align-items: center; gap: 14px; padding: 14px 16px; text-align: left; font-size: 15px; }
+.row + .row { border-top: 1px solid var(--line); }
+.row svg { color: var(--muted); }
+.row:active { background: var(--surface-2); }
+.armed { background: var(--danger-bg) !important; border-color: var(--danger) !important; color: var(--danger) !important; }
+.armed svg { color: var(--danger) !important; }
 
-  h2 { margin: 26px 4px 8px; font-size: 14px; font-weight: 500; color: var(--muted); }
+.toast {
+  position: fixed; left: 50%; bottom: calc(env(safe-area-inset-bottom, 0px) + 20px);
+  transform: translate(-50%, 12px); opacity: 0; pointer-events: none;
+  background: var(--text); color: var(--bg); padding: 10px 16px; border-radius: 12px;
+  font-size: 14px; max-width: calc(100% - 32px); text-align: center;
+  transition: opacity .18s ease, transform .18s ease;
+}
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
 
-  /* главная кнопка */
-  .hero {
-    width: 100%; display: flex; align-items: center; gap: 16px; text-align: left;
-    padding: 22px 22px; border: 0; border-radius: 22px;
-    background: var(--accent); color: var(--accent-ink);
-    transition: transform .12s ease, opacity .2s;
-  }
-  .hero svg { width: 34px; height: 34px; stroke-width: 1.6; }
-  .hero b { display: block; font-size: 20px; font-weight: 600; }
-  .hero small { display: block; margin-top: 2px; font-size: 14px; opacity: .8; }
-  .hero:active { transform: scale(.98); }
-
-  /* группы */
-  .group { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
-  .group button { background: transparent; border: 0; transition: background .12s; }
-  .group button:active { background: var(--press); }
-
-  .cols { display: grid; }
-  .cols.c4 { grid-template-columns: repeat(4, 1fr); }
-  .cols.c3 { grid-template-columns: repeat(3, 1fr); }
-  .cols button { min-height: 76px; display: flex; flex-direction: column; align-items: center;
-                 justify-content: center; gap: 7px; font-size: 12.5px; padding: 8px 2px; }
-  .cols button + button { border-left: 1px solid var(--line); }
-  .cols.c3 button { min-height: 60px; }
-
-  .list button { width: 100%; min-height: 54px; display: flex; align-items: center; gap: 14px;
-                 padding: 0 16px; text-align: left; }
-  .list button + button { border-top: 1px solid var(--line); }
-  .list svg { color: var(--muted); }
-
-  .group button.arm { color: var(--danger); background: color-mix(in srgb, var(--danger) 10%, transparent); }
-
-  /* сообщение */
-  #toast {
-    position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom, 0px));
-    transform: translate(-50%, 20px); opacity: 0; pointer-events: none;
-    max-width: calc(100% - 36px); padding: 12px 18px; border-radius: 999px;
-    background: var(--text); color: var(--bg); font-size: 15px;
-    transition: opacity .2s, transform .2s;
-  }
-  #toast.show { opacity: 1; transform: translate(-50%, 0); }
-
-  /* настройки */
-  #sheet { position: fixed; inset: 0; display: none; align-items: flex-end; background: rgba(0,0,0,.4); z-index: 10; }
-  #sheet.open { display: flex; }
-  .panel { width: 100%; max-width: 480px; margin: 0 auto; background: var(--surface);
-           border-radius: 22px 22px 0 0; padding: 24px 20px calc(24px + env(safe-area-inset-bottom, 0px)); }
-  .panel h3 { margin: 0 0 4px; font-size: 20px; font-weight: 600; }
-  .panel p { margin: 0 0 12px; color: var(--muted); font-size: 14px; }
-  .panel label { display: block; margin: 14px 0 6px; font-size: 14px; color: var(--muted); }
-  .panel input { width: 100%; padding: 13px 14px; font: inherit; color: var(--text);
-                 background: var(--bg); border: 1px solid var(--line); border-radius: 12px; }
-  .panel .actions { display: flex; gap: 10px; margin-top: 20px; }
-  .panel .actions button { flex: 1; min-height: 48px; border-radius: 12px; border: 1px solid var(--line);
-                           background: transparent; font-weight: 500; }
-  .panel .actions .primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
-
-  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+dialog {
+  width: min(92vw, 420px); border: 1px solid var(--line); border-radius: 16px;
+  background: var(--surface); color: var(--text); padding: 20px;
+}
+dialog::backdrop { background: rgba(0,0,0,.55); }
+dialog h3 { margin: 0 0 4px; font-size: 18px; font-weight: 600; }
+dialog p { margin: 0 0 16px; color: var(--muted); font-size: 13.5px; }
+label { display: block; font-size: 13px; color: var(--muted); margin: 12px 0 6px; }
+input {
+  width: 100%; font: inherit; color: var(--text); background: var(--bg);
+  border: 1px solid var(--line); border-radius: 10px; padding: 12px;
+}
+.actions { display: flex; gap: 8px; margin-top: 20px; }
+.btn { flex: 1; padding: 12px; border-radius: 10px; background: var(--surface-2); font-weight: 500; }
+.btn.primary { background: var(--accent); color: var(--accent-ink); }
+.hint { margin-top: 14px; font-size: 12.5px; color: var(--muted); }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
 </head>
 <body>
-
-<header>
-  <h1>Мой ПК</h1>
-  <button class="icon-btn" id="gear" aria-label="Подключение">
-    <svg viewBox="0 0 24 24"><line x1="4" x2="20" y1="7" y2="7"/><line x1="4" x2="20" y1="17" y2="17"/><circle cx="9" cy="7" r="2.3" style="fill:var(--bg)"/><circle cx="15" cy="17" r="2.3" style="fill:var(--bg)"/></svg>
-  </button>
-</header>
-
-<main id="app"></main>
-<div id="toast" role="status" aria-live="polite"></div>
-
-<div id="sheet">
-  <div class="panel">
-    <h3>Подключение</h3>
-    <p>Те же значения, что в коде ESP и в pc_agent.py. Хранятся только в этом браузере.</p>
-    <label for="topic">Топик</label>
-    <input id="topic" autocomplete="off" autocapitalize="off" spellcheck="false">
-    <label for="secret">Секрет</label>
-    <input id="secret" type="password" autocomplete="off" autocapitalize="off">
-    <div class="actions">
-      <button id="cancel">Отмена</button>
-      <button id="save" class="primary">Сохранить</button>
+<main>
+  <header>
+    <div>
+      <h1>Мой ПК</h1>
+      <div class="sub" id="sub">Команды уходят через ntfy</div>
     </div>
+    <button class="icon-btn" id="openSettings" aria-label="Настройки">
+      <svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>
+    </button>
+  </header>
+
+  <button class="wake" id="wake">
+    <svg viewBox="0 0 24 24"><path d="M12 3v8"/><path d="M6.3 6.8a8 8 0 1 0 11.4 0"/></svg>
+    <div><b>Включить компьютер</b><span>Разбудит выключенный ПК</span></div>
+  </button>
+
+  <section><h2>Питание</h2><div class="grid cols-4" id="g-power"></div></section>
+  <section><h2>Звук</h2><div class="grid cols-3" id="g-sound"></div></section>
+  <section><h2>Программы</h2><div class="list" id="g-apps"></div></section>
+  <section><h2>Состояние</h2><div class="list" id="g-system"></div></section>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<dialog id="settings">
+  <h3>Настройки</h3>
+  <p>Хранятся только в этом браузере и никуда не отправляются, кроме самих команд.</p>
+  <label for="topic">Топик ntfy</label>
+  <input id="topic" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
+  <label for="secret">Секрет</label>
+  <input id="secret" type="password" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
+  <div class="hint">Вводи точно как в коде ESP и в агенте, без пробелов и знака «|».</div>
+  <div class="actions">
+    <button class="btn" id="cancel">Отмена</button>
+    <button class="btn primary" id="save">Сохранить</button>
   </div>
-</div>
+</dialog>
 
 <script>
-  // Иконки
-  const I = {
-    power:  '<path d="M12 2v10"/><path d="M18.4 6.6a9 9 0 1 1-12.77.04"/>',
-    reboot: '<path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/>',
-    sleep:  '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>',
-    lock:   '<rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
-    volDn:  '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/>',
-    volUp:  '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/>',
-    mute:   '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="22" x2="16" y1="9" y2="15"/><line x1="16" x2="22" y1="9" y2="15"/>',
-    globe:  '<circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/>',
-    calc:   '<rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><path d="M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01M16 18h.01"/>',
-    note:   '<path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><line x1="16" x2="8" y1="13" y2="13"/><line x1="16" x2="8" y1="17" y2="17"/>',
-    play:   '<circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/>',
-    game:   '<line x1="6" x2="10" y1="11" y2="11"/><line x1="8" x2="8" y1="9" y2="13"/><line x1="15" x2="15.01" y1="12" y2="12"/><line x1="18" x2="18.01" y1="10" y2="10"/><path d="M17.3 5H6.7a4 4 0 0 0-4 3.6C2.6 9.4 2 14.5 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.4-1.4a2 2 0 0 1 1.4-.6h4.4a2 2 0 0 1 1.4.6L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.5-.6-6.6-.7-7.300A4 4 0 0 0 17.300 5z"/>',
-    chart:  '<line x1="18" x2="18" y1="20" y2="10"/><line x1="12" x2="12" y1="20" y2="4"/><line x1="6" x2="6" y1="20" y2="14"/>',
-    pulse:  '<path d="M22 12h-4l-3 9L9 3l-3 9H2"/>'
+(function () {
+  var ICONS = {
+    off: '<path d="M12 3v8"/><path d="M6.3 6.8a8 8 0 1 0 11.4 0"/>',
+    reboot: '<path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v5h-5"/>',
+    sleep: '<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>',
+    lock: '<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+    vol_down: '<path d="M4 10v4h3l4 3V7L7 10z"/><path d="M15 10.5a3 3 0 0 1 0 3"/>',
+    mute: '<path d="M4 10v4h3l4 3V7L7 10z"/><path d="M15 10l5 4M20 10l-5 4"/>',
+    vol_up: '<path d="M4 10v4h3l4 3V7L7 10z"/><path d="M15 9a4.5 4.5 0 0 1 0 6M17.5 6.5a8 8 0 0 1 0 11"/>',
+    chrome: '<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.4 2.4 3.6 5.2 3.6 8.5s-1.2 6.1-3.6 8.5c-2.4-2.4-3.6-5.2-3.6-8.5S9.600 5.900 12 3.500z"/>',
+    youtube: '<rect x="3" y="6" width="18" height="12" rx="3.5"/><path d="M10.5 9.5v5l4-2.5z"/>',
+    steam: '<rect x="3" y="6" width="18" height="12" rx="3"/><path d="M8 10v4M6 12h4"/><circle cx="16" cy="11" r=".6"/><circle cx="17.8" cy="13" r=".6"/>',
+    calc: '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8.500 7h7M8.500 11h.01M12 11h.01M15.500 11h.01M8.500 15h.01M12 15h.01M15.500 15h.01"/>',
+    notepad: '<path d="M7 3h8l4 4v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M9 11h6M9 15h6"/>',
+    taskmgr: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+    status: '<path d="M3 12h4l2.500-6 4 12 2.500-6H21"/>'
   };
 
-  // Кнопки. Новая кнопка = новая строка.
-  // id должен совпадать с ключом в ACTIONS у pc_agent.py. Особый id "on" шлёт один секрет и включает ПК через ESP.
-  // group: hero | power | sound | apps | system
-  const BUTTONS = [
-    { id: "on",       group: "hero",   icon: "power",  label: "Включить компьютер", hint: "Разбудит выключенный ПК" },
-
-    { id: "off",      group: "power",  icon: "power",  label: "Выключить",    confirm: true },
-    { id: "reboot",   group: "power",  icon: "reboot", label: "Перезагрузить", confirm: true },
-    { id: "sleep",    group: "power",  icon: "sleep",  label: "Сон" },
-    { id: "lock",     group: "power",  icon: "lock",   label: "Заблокировать" },
-
-    { id: "vol_down", group: "sound",  icon: "volDn",  label: "Тише" },
-    { id: "mute",     group: "sound",  icon: "mute",   label: "Без звука" },
-    { id: "vol_up",   group: "sound",  icon: "volUp",  label: "Громче" },
-
-    { id: "chrome",   group: "apps",   icon: "globe",  label: "Chrome" },
-    { id: "youtube",  group: "apps",   icon: "play",   label: "YouTube" },
-    { id: "steam",    group: "apps",   icon: "game",   label: "Steam" },
-    { id: "calc",     group: "apps",   icon: "calc",   label: "Калькулятор" },
-    { id: "notepad",  group: "apps",   icon: "note",   label: "Блокнот" },
-    { id: "taskmgr",  group: "apps",   icon: "chart",  label: "Диспетчер задач" },
-
-    { id: "status",   group: "system", icon: "pulse",  label: "Проверить компьютер" },
+  var BUTTONS = [
+    { id: 'off',      label: 'Выключить',        group: 'power', confirm: true },
+    { id: 'reboot',   label: 'Перезагрузить',    group: 'power', confirm: true },
+    { id: 'sleep',    label: 'Сон',              group: 'power' },
+    { id: 'lock',     label: 'Заблокировать',    group: 'power' },
+    { id: 'vol_down', label: 'Тише',             group: 'sound' },
+    { id: 'mute',     label: 'Без звука',        group: 'sound' },
+    { id: 'vol_up',   label: 'Громче',           group: 'sound' },
+    { id: 'chrome',   label: 'Chrome',           group: 'apps' },
+    { id: 'youtube',  label: 'YouTube',          group: 'apps' },
+    { id: 'steam',    label: 'Steam',            group: 'apps' },
+    { id: 'calc',     label: 'Калькулятор',      group: 'apps' },
+    { id: 'notepad',  label: 'Блокнот',          group: 'apps' },
+    { id: 'taskmgr',  label: 'Диспетчер задач',  group: 'apps' },
+    { id: 'status',   label: 'Проверить компьютер', group: 'system' }
   ];
 
-  const SECTIONS = [
-    { group: "hero" },
-    { group: "power",  title: "Питание", cls: "cols c4" },
-    { group: "sound",  title: "Звук",    cls: "cols c3", iconOnly: true },
-    { group: "apps",   title: "Программы", cls: "list" },
-    { group: "system", title: "Состояние", cls: "list" },
-  ];
+  var KEY_TOPIC = 'pcpanel.topic', KEY_SECRET = 'pcpanel.secret';
+  var store = {
+    get: function (k) { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } },
+    set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  };
 
-  const $ = id => document.getElementById(id);
-  const svg = name => '<svg viewBox="0 0 24 24" aria-hidden="true">' + I[name] + "</svg>";
-  let topic = "", secret = "", toastTimer;
-
-  try { topic = localStorage.getItem("topic") || ""; secret = localStorage.getItem("secret") || ""; } catch (e) {}
-
-  function toast(msg) {
-    const t = $("toast");
-    t.textContent = msg;
-    t.classList.add("show");
+  var $ = function (id) { return document.getElementById(id); };
+  var toastEl = $('toast'), toastTimer;
+  function toast(text) {
+    toastEl.textContent = text;
+    toastEl.classList.add('show');
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => t.classList.remove("show"), 3000);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 3200);
   }
 
-  function openSheet() {
-    $("topic").value = topic; $("secret").value = secret;
-    $("cancel").style.display = (topic && secret) ? "" : "none";
-    $("sheet").classList.add("open");
-  }
-  function closeSheet() { $("sheet").classList.remove("open"); }
-  $("gear").onclick = openSheet;
-  $("cancel").onclick = closeSheet;
-  $("save").onclick = () => {
-    topic = $("topic").value.trim(); secret = $("secret").value.trim();
-    try { localStorage.setItem("topic", topic); localStorage.setItem("secret", secret); } catch (e) {}
-    closeSheet();
-    toast("Настройки сохранены");
-  };
-
-  async function send(b) {
-    if (!topic || !secret) { openSheet(); return; }
-    const body = b.id === "on" ? secret : secret + "|" + b.id;
-    try {
-      const r = await fetch("https://ntfy.sh/" + encodeURIComponent(topic), { method: "POST", body });
-      toast(r.ok ? b.label + ": отправлено" : "Ошибка сервиса ntfy, код " + r.status);
-    } catch (e) {
-      if (!navigator.onLine) { toast("Нет подключения к интернету"); return; }
-      // запасной путь: обычный GET-запрос, встроенные просмотрщики его обычно не режут
-      new Image().src = "https://ntfy.sh/" + encodeURIComponent(topic) + "/publish?message=" + encodeURIComponent(body);
-      toast(b.label + ": отправлено без подтверждения");
-    }
+  function svg(name) {
+    return '<svg viewBox="0 0 24 24" aria-hidden="true">' + (ICONS[name] || '') + '</svg>';
   }
 
-  function attach(el, b, labelEl) {
-    let armed = false, timer;
-    el.onclick = () => {
-      if (b.confirm && !armed) {
-        armed = true; el.classList.add("arm");
-        if (labelEl) labelEl.textContent = "Точно?";
-        timer = setTimeout(reset, 3000);
-        return;
-      }
-      clearTimeout(timer); reset(); send(b);
-    };
-    function reset() {
-      armed = false; el.classList.remove("arm");
-      if (labelEl) labelEl.textContent = b.label;
-    }
+  // Простой GET без Origin и Referer. Ответ прочитать нельзя, поэтому
+  // об успехе судим по ответу ПК в ntfy.
+  function publish(topic, message) {
+    var url = 'https://ntfy.sh/' + encodeURIComponent(topic) + '/publish?message=' + encodeURIComponent(message);
+    return fetch(url, {
+      method: 'GET', mode: 'no-cors', credentials: 'omit',
+      cache: 'no-store', referrerPolicy: 'no-referrer'
+    }).then(function () { return 'fetch'; }).catch(function () {
+      return new Promise(function (resolve, reject) {
+        var img = new Image(), done = false, t;
+        img.referrerPolicy = 'no-referrer';
+        function finish(ok) { if (done) return; done = true; clearTimeout(t); ok ? resolve('img') : reject(new Error('timeout')); }
+        // ntfy отвечает JSON, а не картинкой, поэтому onerror здесь ожидаем: запрос при этом уже ушёл.
+        img.onload = img.onerror = function () { finish(true); };
+        t = setTimeout(function () { finish(false); }, 6000);
+        img.src = url + '&_=' + Date.now();
+      });
+    });
   }
 
-  const app = $("app");
-  SECTIONS.forEach(s => {
-    const items = BUTTONS.filter(b => b.group === s.group);
-    if (!items.length) return;
-
-    if (s.group === "hero") {
-      const b = items[0];
-      const el = document.createElement("button");
-      el.className = "hero";
-      el.innerHTML = svg(b.icon) + "<span><b>" + b.label + "</b><small>" + b.hint + "</small></span>";
-      attach(el, b);
-      app.appendChild(el);
+  function send(command, label) {
+    var topic = store.get(KEY_TOPIC), secret = store.get(KEY_SECRET);
+    if (!topic || !secret) {
+      toast('Сначала впиши топик и секрет в настройках');
+      openSettings();
       return;
     }
-
-    const h = document.createElement("h2");
-    h.textContent = s.title;
-    app.appendChild(h);
-
-    const box = document.createElement("div");
-    box.className = "group " + s.cls;
-    items.forEach(b => {
-      const el = document.createElement("button");
-      let labelEl = null;
-      if (s.iconOnly) {
-        el.innerHTML = svg(b.icon);
-        el.setAttribute("aria-label", b.label);
-      } else {
-        el.innerHTML = svg(b.icon) + "<span>" + b.label + "</span>";
-        labelEl = el.querySelector("span");
-      }
-      attach(el, b, labelEl);
-      box.appendChild(el);
+    var message = command ? secret + '|' + command : secret;
+    publish(topic, message).then(function () {
+      toast(label + ': отправлено. Ответ придёт в ntfy');
+    }).catch(function () {
+      toast('Не удалось отправить. Проверь интернет и VPN');
     });
-    app.appendChild(box);
+  }
+
+  // Кнопки
+  function makeButton(b) {
+    var el = document.createElement('button');
+    var tile = b.group === 'power' || b.group === 'sound';
+    el.className = tile ? 'tile' : 'row';
+    el.innerHTML = svg(b.id) + '<span>' + b.label + '</span>';
+    var span = el.querySelector('span');
+    var timer;
+    el.addEventListener('click', function () {
+      if (b.confirm) {
+        if (!el.classList.contains('armed')) {
+          el.classList.add('armed');
+          span.textContent = 'Точно?';
+          timer = setTimeout(function () { el.classList.remove('armed'); span.textContent = b.label; }, 3000);
+          return;
+        }
+        clearTimeout(timer);
+        el.classList.remove('armed');
+        span.textContent = b.label;
+      }
+      send(b.id, b.label);
+    });
+    return el;
+  }
+  BUTTONS.forEach(function (b) { $('g-' + b.group).appendChild(makeButton(b)); });
+  $('wake').addEventListener('click', function () { send('', 'Включить компьютер'); });
+
+  // Настройки
+  var dlg = $('settings');
+  function openSettings() {
+    $('topic').value = store.get(KEY_TOPIC);
+    $('secret').value = store.get(KEY_SECRET);
+    if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
+  }
+  function closeSettings() { if (dlg.close) dlg.close(); else dlg.removeAttribute('open'); }
+  $('openSettings').addEventListener('click', openSettings);
+  $('cancel').addEventListener('click', closeSettings);
+  $('save').addEventListener('click', function () {
+    var t = $('topic').value.trim(), s = $('secret').value.trim();
+    if (s.indexOf('|') !== -1) { toast('В секрете не должно быть знака «|»'); return; }
+    store.set(KEY_TOPIC, t);
+    store.set(KEY_SECRET, s);
+    closeSettings();
+    toast('Сохранено');
   });
 
-  if (!topic || !secret) openSheet();
+  if (!store.get(KEY_TOPIC) || !store.get(KEY_SECRET)) {
+    $('sub').textContent = 'Впиши топик и секрет в настройках';
+  }
+})();
 </script>
 </body>
 </html>
